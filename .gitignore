@@ -2,6 +2,12 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 results/cache/*
 !results/cache/.gitkeep
+data/images/*
+!data/images/.gitkeep
+data/*.jsonl
+data/*.csv
+tmp/
 .vscode/

@@ -1,0 +1,72 @@
+# CircuitVision Benchmark configuration (Member A: Generator & Renderer)
+
+# --- Dataset Generation ---
+generation:
+  n: 30                         # Default number of tasks to generate
+  seed: 1                       # Master seed for deterministic numpy Generator
+  out_dir: "data"               # Output directory for tasks.jsonl, meta.jsonl, images/
+  bridge_fraction: 0.20         # Fraction of tasks using Wheatstone bridge topology (medium/hard only)
+  include_balanced_question: false  # Optional "balanced" yes/no question type for bridges (off by default to keep tasks.jsonl contract strict)
+  source_voltages_v: [5, 9, 12, 15, 24]  # Candidate DC voltage source values shown on schematic
+  resistor_values_ohm:          # Standard E12-style resistor values (in Ohms)
+    - 10
+    - 22
+    - 33
+    - 47
+    - 68
+    - 100
+    - 150
+    - 220
+    - 330
+    - 470
+    - 680
+    - 1000
+    - 1500
+    - 2200
+    - 3300
+    - 4700
+    - 6800
+    - 10000
+
+# --- Schematic Rendering & Layout ---
+rendering:
+  style: "mix"                  # Drawing style: "ieee" (zigzag), "iec" (rectangle), or "mix" (seed-chosen)
+  dpi: 150                      # Output PNG resolution (pixels per inch)
+  base_font_size: 11.0          # Starting font size in points for resistor/source labels
+  min_font_size: 8.5            # Minimum font size in points allowed during collision resolution
+  canvas_padding_units: 1.4     # Outer margin in logical schematic units
+  unit_scale_px: 48.0           # Base pixels per logical unit (auto-adjusted if needed)
+  line_width: 1.8               # Wire stroke width in points
+  max_layout_attempts: 6        # Max circuit regeneration retries if layout collisions persist
+
+# --- Visual Degradation & Legibility Gate ---
+degradation:
+  severity: "mild"              # Active severity preset: "mild" or "moderate"
+  presets:
+    mild:
+      rotated_min_deg: 5.0      # Minimum small rotation angle (degrees)
+      rotated_max_deg: 18.0     # Maximum small rotation angle (degrees)
+      rotated_flip_prob: 0.15   # Probability of adding a 90/180 degree orientation flip
+      noisy_gaussian_std: 12.0  # Gaussian pixel noise sigma (0-255 scale)
+      noisy_sp_prob: 0.004      # Salt-and-pepper pixel corruption probability
+      noisy_blur_radius: 0.55   # Slight Gaussian blur radius
+      noisy_jpeg_quality: 72    # JPEG recompression quality (1-95)
+      lowres_scale: 0.55        # Downscale multiplier before upscaling back
+      lowres_upscale_back: true # If true, upscale back to original dimensions after downscaling
+    moderate:
+      rotated_min_deg: 8.0
+      rotated_max_deg: 22.0
+      rotated_flip_prob: 0.25
+      noisy_gaussian_std: 22.0
+      noisy_sp_prob: 0.012
+      noisy_blur_radius: 0.85
+      noisy_jpeg_quality: 52
+      lowres_scale: 0.42
+      lowres_upscale_back: true
+
+legibility:
+  min_text_height_px: 9.0       # Minimum effective label text height in pixels
+  min_contrast: 0.35            # Minimum normalized (bg - fg)/255 contrast inside label box
+  min_snr: 3.5                  # Minimum local signal-to-noise ratio inside label box
+  max_severity_stepdowns: 4     # Max automatic step-downs of degradation severity before regenerating
+
