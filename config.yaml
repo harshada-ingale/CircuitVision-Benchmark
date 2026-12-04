@@ -1,4 +1,11 @@
-# CircuitVision Benchmark configuration (Member A: Generator & Renderer)
+# CircuitVision Benchmark configuration
+# Sections 1-3 belong to Member A (generator and renderer) and are unchanged.
+# Section 4 (evaluation, models) belongs to Member B.
+# factory.py ignores keys it does not know, so both can live in one file.
+
+# =====================================================================
+# 1-3. Member A: dataset generation, rendering, degradation, legibility
+# =====================================================================
 
 # --- Dataset Generation ---
 generation:
@@ -70,3 +77,40 @@ legibility:
   min_snr: 3.5                  # Minimum local signal-to-noise ratio inside label box
   max_severity_stepdowns: 4     # Max automatic step-downs of degradation severity before regenerating
 
+# =====================================================================
+# 4. Member B: model evaluation
+# =====================================================================
+# data_dir is read from generation.out_dir above unless you set data_dir here.
+results_dir: results
+
+evaluation:
+  temperature: 0          # set to null if a model rejects the temperature parameter
+  max_tokens: 1024
+  concurrency: 4          # parallel API calls; lower it if you hit rate limits
+  limit: null             # e.g. 50 to evaluate only a seeded random subset
+
+# provider: anthropic | openai | gemini | openai_compatible | mock
+# Replace every REPLACE_... model_id with a current ID from the provider's docs,
+# then set enabled: true. Models with enabled: false are ignored unless you
+# name them with --models.
+models:
+  - name: claude-sonnet
+    provider: anthropic
+    model_id: claude-sonnet-5-5
+    enabled: true
+  - name: gpt
+    provider: openai
+    model_id: REPLACE_WITH_OPENAI_MODEL_ID
+    enabled: false
+  - name: gemini
+    provider: gemini
+    model_id: REPLACE_WITH_GEMINI_MODEL_ID
+    enabled: false
+  - name: open-vlm            # e.g. Qwen-VL served via an OpenAI-compatible endpoint
+    provider: openai_compatible
+    model_id: REPLACE_WITH_SERVED_MODEL_NAME
+    enabled: false
+  - name: mock                # offline test model, no API key needed
+    provider: mock
+    model_id: mock-v1
+    enabled: false
