@@ -1,0 +1,10 @@
+{"id": "000032", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 100}", "parsed_answer": 100.0, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000017", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 220}", "parsed_answer": 220.0, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000026", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 220}", "parsed_answer": 220.0, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000015", "model": "mock", "mode": "image", "raw_response": "{\"answer\": \"yes\"}", "parsed_answer": "yes", "correct": true, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000006", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 330}", "parsed_answer": 330.0, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000008", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 330}", "parsed_answer": 330.0, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000048", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 650.5}", "parsed_answer": 650.5, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000057", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 3}", "parsed_answer": 3, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000060", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 8}", "parsed_answer": 8, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
+{"id": "000063", "model": "mock", "mode": "image", "raw_response": "{\"answer\": 2200}", "parsed_answer": 2200.0, "correct": false, "latency": 0.0, "error": null, "cached": false, "parse_fallback": false}
