@@ -1,0 +1,15 @@
+model,mode,condition,n,correct,accuracy,ci_low,ci_high
+gemini,image,clean,1,1,1.0,0.2065,1.0
+gemini,image,lowres,1,1,1.0,0.2065,1.0
+gemini-lite,image,clean,11,7,0.6364,0.3538,0.8483
+gemini-lite,image,rotated,13,8,0.6154,0.3552,0.8229
+gemini-lite,image,noisy,13,9,0.6923,0.4237,0.8732
+gemini-lite,image,lowres,13,8,0.6154,0.3552,0.8229
+gemini-lite,blind,clean,11,1,0.0909,0.0162,0.3774
+gemini-lite,blind,rotated,13,0,0.0,0.0,0.2281
+gemini-lite,blind,noisy,13,1,0.0769,0.0137,0.3331
+gemini-lite,blind,lowres,13,0,0.0,0.0,0.2281
+gemini-lite,netlist,clean,11,6,0.5455,0.2801,0.7873
+gemini-lite,netlist,rotated,13,7,0.5385,0.2914,0.7679
+gemini-lite,netlist,noisy,13,9,0.6923,0.4237,0.8732
+gemini-lite,netlist,lowres,13,10,0.7692,0.4974,0.9182

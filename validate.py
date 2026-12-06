@@ -567,7 +567,15 @@ def main() -> int:
 
     res_dir.mkdir(parents=True, exist_ok=True)
     out = res_dir / "validation_report.json"
-    out.write_text(json.dumps(rep, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)),
+    # Merge into any earlier report so running one check (e.g. --blind) never erases the others.
+    merged = {}
+    if out.exists():
+        try:
+            merged = json.loads(out.read_text(encoding="utf-8"))
+        except ValueError:
+            merged = {}
+    merged.update(rep)
+    out.write_text(json.dumps(merged, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)),
                    encoding="utf-8")
     lines, failed = summarize(rep)
     print("\nVALIDATION SUMMARY")

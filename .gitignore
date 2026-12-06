@@ -1,13 +1,29 @@
-.env
-.venv/
+# test and cache outputs
+results/cache/
+results_real/
+results_small/
+results_local/
+# mock-model predictions are random guesses: only commit real results on purpose
+# keep the hidden audit key out of the repo so auditors cannot see answers
+audit/human_audit_key.csv
+results/predictions_backup.jsonl
+demo_data/
+results_*/
+
+# Python
 __pycache__/
-*.pyc
-.pytest_cache/
-results/cache/*
-!results/cache/.gitkeep
-data/images/*
-!data/images/.gitkeep
-data/*.jsonl
-data/*.csv
-tmp/
-.vscode/
+*.py[cod]
+.venv/
+venv/
+
+# API secrets
+.env
+.env.*
+
+# Keep example environment file
+!.env.example
+
+# Temporary files
+*.log
+.DS_Store
+

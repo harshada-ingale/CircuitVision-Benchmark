@@ -1,0 +1,5 @@
+model,mode,n,correct,accuracy,ci_low,ci_high
+gemini,image,2,2,1.0,0.3424,1.0
+gemini-lite,image,50,32,0.64,0.5014,0.7586
+gemini-lite,blind,50,2,0.04,0.011,0.1346
+gemini-lite,netlist,50,32,0.64,0.5014,0.7586

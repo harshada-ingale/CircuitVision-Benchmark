@@ -1,0 +1,9 @@
+model,mode,style,n,correct,accuracy,ci_low,ci_high
+gemini,image,iec,1,1,1.0,0.2065,1.0
+gemini,image,ieee,1,1,1.0,0.2065,1.0
+gemini-lite,image,iec,21,14,0.6667,0.4537,0.8281
+gemini-lite,image,ieee,29,18,0.6207,0.44,0.7731
+gemini-lite,blind,iec,21,1,0.0476,0.0085,0.2267
+gemini-lite,blind,ieee,29,1,0.0345,0.0061,0.1718
+gemini-lite,netlist,iec,21,16,0.7619,0.5491,0.8937
+gemini-lite,netlist,ieee,29,16,0.5517,0.3755,0.7159
