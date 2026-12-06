@@ -1,0 +1,11 @@
+model,mode,type,category,count
+gemini-lite,image,count,overcount,1
+gemini-lite,image,equivalent_resistance,near_miss_1_to_5pct,3
+gemini-lite,image,equivalent_resistance,other_numeric,7
+gemini-lite,image,remove_one,near_miss_1_to_5pct,1
+gemini-lite,image,remove_one,other_numeric,6
+gemini-lite,netlist,equivalent_resistance,near_miss_1_to_5pct,2
+gemini-lite,netlist,equivalent_resistance,other_numeric,5
+gemini-lite,netlist,remove_one,other_numeric,8
+gemini-lite,netlist,series,false_negative,2
+gemini-lite,netlist,series,false_positive,1

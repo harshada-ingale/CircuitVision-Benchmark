@@ -1,0 +1,18 @@
+CIRCUITVISION BENCHMARK - KEY FINDINGS
+152 scored predictions from 2 model(s): gemini, gemini-lite
+
+gemini / image: 100.0% correct (2/2, 95% CI 34%-100%)
+  gemini image mode: strongest on 'equivalent_resistance' (100%), weakest on 'equivalent_resistance' (100%)
+  gemini image mode: clean 100% vs degraded 100% (rotated/noisy/lowres)
+  gemini image mode: series-parallel 100% vs bridge 100%
+gemini-lite / image: 64.0% correct (32/50, 95% CI 50%-76%)
+gemini-lite / blind: 4.0% correct (2/50, 95% CI 1%-13%)
+gemini-lite / netlist: 64.0% correct (32/50, 95% CI 50%-76%)
+  gemini-lite image mode: strongest on 'value' (100%), weakest on 'equivalent_resistance' (9%)
+  gemini-lite image mode: easy 80% -> hard 55% (drop of 25 points)
+  gemini-lite image mode: clean 64% vs degraded 64% (rotated/noisy/lowres)
+  gemini-lite image mode: series-parallel 74% vs bridge 27%
+  gemini-lite perception-vs-reasoning gap: netlist text 64% vs image 64% (+0 points); a large positive gap means the picture is the bottleneck
+  gemini-lite blind accuracy 4% vs best-constant baseline 30%
+  gemini-lite / image most common failure types: other_numeric (13), near_miss_1_to_5pct (4), overcount (1)
+  gemini-lite / netlist most common failure types: other_numeric (13), near_miss_1_to_5pct (2), false_negative (2)

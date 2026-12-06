@@ -1,0 +1,9 @@
+model,mode,topology,n,correct,accuracy,ci_low,ci_high
+gemini,image,bridge,1,1,1.0,0.2065,1.0
+gemini,image,series_parallel,1,1,1.0,0.2065,1.0
+gemini-lite,image,bridge,11,3,0.2727,0.0975,0.5657
+gemini-lite,image,series_parallel,39,29,0.7436,0.5892,0.8543
+gemini-lite,blind,bridge,11,0,0.0,0.0,0.2588
+gemini-lite,blind,series_parallel,39,2,0.0513,0.0142,0.1689
+gemini-lite,netlist,bridge,11,5,0.4545,0.2127,0.7199
+gemini-lite,netlist,series_parallel,39,27,0.6923,0.5358,0.8143

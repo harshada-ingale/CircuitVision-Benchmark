@@ -1,0 +1,7 @@
+model,type,image_accuracy,netlist_accuracy,gap_netlist_minus_image,n_image,n_netlist
+gemini-lite,count,0.875,1.0,0.125,8,8
+gemini-lite,value,1.0,1.0,0.0,8,8
+gemini-lite,parallel,1.0,1.0,0.0,7,7
+gemini-lite,series,1.0,0.4,-0.6,5,5
+gemini-lite,equivalent_resistance,0.0909,0.3636,0.2727,11,11
+gemini-lite,remove_one,0.3636,0.2727,-0.0909,11,11

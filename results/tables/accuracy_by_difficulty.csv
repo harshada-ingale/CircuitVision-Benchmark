@@ -1,0 +1,11 @@
+model,mode,difficulty,n,correct,accuracy,ci_low,ci_high
+gemini,image,hard,2,2,1.0,0.3424,1.0
+gemini-lite,image,easy,15,12,0.8,0.5481,0.9295
+gemini-lite,image,medium,15,9,0.6,0.3575,0.8018
+gemini-lite,image,hard,20,11,0.55,0.3421,0.7418
+gemini-lite,blind,easy,15,0,0.0,0.0,0.2039
+gemini-lite,blind,medium,15,0,0.0,0.0,0.2039
+gemini-lite,blind,hard,20,2,0.1,0.0279,0.301
+gemini-lite,netlist,easy,15,11,0.7333,0.4805,0.891
+gemini-lite,netlist,medium,15,7,0.4667,0.2481,0.6988
+gemini-lite,netlist,hard,20,14,0.7,0.481,0.8545

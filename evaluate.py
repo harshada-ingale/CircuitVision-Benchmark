@@ -75,6 +75,11 @@ REQUIRED_ENV = {
 
 
 # ------------------------------------------------------------------ providers
+class QuotaExhausted(RuntimeError):
+    """A per-day API quota is used up: retrying cannot help until it resets."""
+
+
+_quota_blocked: set = set()          # model names whose daily quota is exhausted
 _drop_temperature: set = set()   # model names that rejected the temperature parameter
 _clients: dict = {}
 _client_lock = threading.Lock()
@@ -187,6 +192,11 @@ def ask_with_retry(cfg, image_path, question, extra_text, retries=4, base=2.0):
         except Exception as e:  # noqa: BLE001 - provider SDKs raise many types
             last = e
             msg = str(e).lower()
+            # A DAILY quota cannot be fixed by waiting a few seconds: stop at once.
+            if ("429" in msg or "resource_exhausted" in msg or "quota" in msg) and \
+               ("per day" in msg or "perday" in msg or "daily" in msg):
+                _quota_blocked.add(cfg["name"])
+                raise QuotaExhausted(f"daily quota exhausted for {cfg['name']}") from e
             # Some newer models/SDKs reject the temperature parameter: drop it and retry at once.
             if "temperature" in msg and cfg.get("temperature") is not None:
                 print(f"[note] {cfg['name']} rejects 'temperature'; retrying without it "
@@ -281,6 +291,9 @@ def run_job(task, cfg, mode, data_dir: Path, cache_dir: Path) -> dict:
             raw, latency = hit
             rec["cached"] = True
         else:
+            if cfg["name"] in _quota_blocked:
+                rec["error"] = "skipped: daily quota exhausted for this model (rerun after it resets)"
+                return rec
             t0 = time.time()
             try:
                 raw = ask_with_retry(cfg, (data_dir / task["image"]) if mode == "image" else None,
@@ -423,6 +436,15 @@ def main():
             else:
                 line = f"  {m['name']:>16} / {mode:<7}: no results"
             print(line, f"({len(rs) - len(ok)} errors)")
+    if _quota_blocked:
+        skipped = sum(1 for r in recs.values() if r["model"] in _quota_blocked and r["error"]
+                      and "quota" in r["error"].lower())
+        print("\n" + "=" * 70)
+        print(f"DAILY QUOTA EXHAUSTED for: {', '.join(sorted(_quota_blocked))}  ({skipped} tasks not run)")
+        print("Waiting does not help until the quota resets (Google: midnight Pacific time,")
+        print("about 1:30 PM India time in winter). Finished tasks are cached, so rerunning the")
+        print("same command later continues where it stopped. Or use another model/key.")
+        print("=" * 70)
     print(f"\nSaved {pred_path}")
 
 

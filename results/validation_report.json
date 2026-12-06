@@ -1,0 +1,506 @@
+{
+  "data_dir": "data",
+  "n_tasks": 72,
+  "seed": 1,
+  "solver_agreement": {
+    "circuits": 200,
+    "agree": 200,
+    "agreement_rate": 1.0,
+    "max_rel_diff": 1.7955065703615364e-13,
+    "open_resistor_cases_checked": 483,
+    "by_topology": {
+      "series_parallel": {
+        "circuits": 167,
+        "agree": 167,
+        "max_rel_diff": 1.7955065703615364e-13
+      },
+      "bridge": {
+        "circuits": 33,
+        "agree": 33,
+        "max_rel_diff": 9.26110818959943e-14
+      }
+    },
+    "failures": [],
+    "solvers_compared": [
+      "factory.solve_nodal",
+      "factory.solve_mesh",
+      "factory.solve_recursive (series-parallel)",
+      "common.mna"
+    ]
+  },
+  "rederived_answers": {
+    "tasks_checked": 72,
+    "pass": 72,
+    "pass_rate": 1.0,
+    "by_type": {
+      "value": {
+        "n": 12,
+        "pass": 12,
+        "fail_ids": []
+      },
+      "remove_one": {
+        "n": 12,
+        "pass": 12,
+        "fail_ids": []
+      },
+      "series": {
+        "n": 12,
+        "pass": 12,
+        "fail_ids": []
+      },
+      "parallel": {
+        "n": 12,
+        "pass": 12,
+        "fail_ids": []
+      },
+      "equivalent_resistance": {
+        "n": 12,
+        "pass": 12,
+        "fail_ids": []
+      },
+      "count": {
+        "n": 12,
+        "pass": 12,
+        "fail_ids": []
+      }
+    },
+    "series_definition_check": {
+      "n": 12,
+      "reference_agrees_with_same_current": 12,
+      "reference_agrees_with_strict_adjacent": 11,
+      "definitions_disagree_ids": [
+        {
+          "id": "000012",
+          "pair": [
+            "R5",
+            "R7"
+          ],
+          "reference": "yes",
+          "same_current": "yes",
+          "strict_adjacent": "no"
+        }
+      ]
+    },
+    "errors": []
+  },
+  "perturbation": {
+    "tested": 20,
+    "pass": 20,
+    "pass_rate": 1.0,
+    "cases": [
+      {
+        "id": "000017",
+        "topology": "series_parallel",
+        "resistor": "R6",
+        "old_ohms": 47.0,
+        "new_ohms": 23.5,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000008",
+        "topology": "bridge",
+        "resistor": "R5",
+        "old_ohms": 2200.0,
+        "new_ohms": 6600.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000032",
+        "topology": "series_parallel",
+        "resistor": "R4",
+        "old_ohms": 2200.0,
+        "new_ohms": 6600.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000015",
+        "topology": "series_parallel",
+        "resistor": "R1",
+        "old_ohms": 2200.0,
+        "new_ohms": 1100.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000063",
+        "topology": "series_parallel",
+        "resistor": "R1",
+        "old_ohms": 22.0,
+        "new_ohms": 44.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000057",
+        "topology": "series_parallel",
+        "resistor": "R1",
+        "old_ohms": 4700.0,
+        "new_ohms": 14100.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000060",
+        "topology": "series_parallel",
+        "resistor": "R9",
+        "old_ohms": 10.0,
+        "new_ohms": 20.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000048",
+        "topology": "bridge",
+        "resistor": "R4",
+        "old_ohms": 6800.0,
+        "new_ohms": 20400.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000026",
+        "topology": "series_parallel",
+        "resistor": "R2",
+        "old_ohms": 68.0,
+        "new_ohms": 34.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000006",
+        "topology": "bridge",
+        "resistor": "R1",
+        "old_ohms": 10000.0,
+        "new_ohms": 30000.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000031",
+        "topology": "series_parallel",
+        "resistor": "R2",
+        "old_ohms": 680.0,
+        "new_ohms": 340.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000001",
+        "topology": "series_parallel",
+        "resistor": "R8",
+        "old_ohms": 4700.0,
+        "new_ohms": 14100.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000066",
+        "topology": "series_parallel",
+        "resistor": "R4",
+        "old_ohms": 6800.0,
+        "new_ohms": 3400.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000053",
+        "topology": "series_parallel",
+        "resistor": "R1",
+        "old_ohms": 10000.0,
+        "new_ohms": 30000.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000024",
+        "topology": "series_parallel",
+        "resistor": "R2",
+        "old_ohms": 150.0,
+        "new_ohms": 75.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000027",
+        "topology": "series_parallel",
+        "resistor": "R3",
+        "old_ohms": 10.0,
+        "new_ohms": 20.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000038",
+        "topology": "series_parallel",
+        "resistor": "R2",
+        "old_ohms": 150.0,
+        "new_ohms": 450.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000064",
+        "topology": "bridge",
+        "resistor": "R1",
+        "old_ohms": 680.0,
+        "new_ohms": 1360.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000049",
+        "topology": "series_parallel",
+        "resistor": "R3",
+        "old_ohms": 330.0,
+        "new_ohms": 660.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      },
+      {
+        "id": "000000",
+        "topology": "bridge",
+        "resistor": "R6",
+        "old_ohms": 470.0,
+        "new_ohms": 235.0,
+        "solvers_agree": true,
+        "answer_changed": true,
+        "zero_current_resistor": false,
+        "pass": true
+      }
+    ],
+    "note": "pass = all solvers agree on the new value AND the answer changed (or the resistor carried no current, e.g. the arm of a balanced bridge)"
+  },
+  "evidence": {
+    "tasks": 72,
+    "questions_naming_missing_resistors": [],
+    "n_missing_label_tasks": 0,
+    "unreadable_or_missing_images": [],
+    "n_bad_images": 0,
+    "legibility_gate": {
+      "images": 72,
+      "passed": 72,
+      "all_labels_inside_image": 72,
+      "min_text_height_px": 12.604,
+      "min_contrast": 0.5758,
+      "min_snr": 5.579,
+      "severity_stepdowns_used": 0,
+      "pass_by_condition": {
+        "noisy": {
+          "n": 18,
+          "passed": 18
+        },
+        "lowres": {
+          "n": 18,
+          "passed": 18
+        },
+        "rotated": {
+          "n": 18,
+          "passed": 18
+        },
+        "clean": {
+          "n": 18,
+          "passed": 18
+        }
+      }
+    },
+    "note": "Legibility is a pixel-statistics proxy, not OCR. Eyeball ~20 images per condition."
+  },
+  "balance": {
+    "tasks": 72,
+    "by_type": {
+      "value": 12,
+      "remove_one": 12,
+      "series": 12,
+      "parallel": 12,
+      "equivalent_resistance": 12,
+      "count": 12
+    },
+    "by_difficulty": {
+      "medium": 24,
+      "hard": 24,
+      "easy": 24
+    },
+    "by_condition": {
+      "noisy": 18,
+      "lowres": 18,
+      "rotated": 18,
+      "clean": 18
+    },
+    "grid_cells_total": 72,
+    "grid_cells_empty": 0,
+    "grid_min_count": 1,
+    "grid_max_count": 1,
+    "yes_no_balance": {
+      "yes": 18,
+      "no": 6
+    },
+    "duplicate_image_paths": 0,
+    "chance_baselines": {
+      "count": {
+        "n": 12,
+        "best_constant_accuracy": 0.3333,
+        "best_constant_answer": 4
+      },
+      "equivalent_resistance": {
+        "n": 12,
+        "best_constant_accuracy": 0.0833,
+        "best_constant_answer": 42.65964059684135
+      },
+      "parallel": {
+        "n": 12,
+        "best_constant_accuracy": 0.75,
+        "best_constant_answer": "yes"
+      },
+      "remove_one": {
+        "n": 12,
+        "best_constant_accuracy": 0.0833,
+        "best_constant_answer": 9626.843633346683
+      },
+      "series": {
+        "n": 12,
+        "best_constant_accuracy": 0.75,
+        "best_constant_answer": "yes"
+      },
+      "value": {
+        "n": 12,
+        "best_constant_accuracy": 0.1667,
+        "best_constant_answer": 3300
+      }
+    },
+    "overall_best_constant_accuracy": 0.3611,
+    "note": "best constant = hindsight-optimal fixed answer per type; a generous ceiling for a model that cannot see the image"
+  },
+  "blind_baseline": {
+    "gemini-lite": {
+      "blind_accuracy": 0.04,
+      "n_blind": 50,
+      "ci": [
+        0.011,
+        0.1346
+      ],
+      "by_type": {
+        "count": {
+          "n": 8,
+          "blind_accuracy": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ],
+          "chance_baseline": 0.3333,
+          "significantly_above_baseline": false
+        },
+        "equivalent_resistance": {
+          "n": 11,
+          "blind_accuracy": 0.0,
+          "ci": [
+            0.0,
+            0.2588
+          ],
+          "chance_baseline": 0.0833,
+          "significantly_above_baseline": false
+        },
+        "parallel": {
+          "n": 7,
+          "blind_accuracy": 0.0,
+          "ci": [
+            0.0,
+            0.3543
+          ],
+          "chance_baseline": 0.75,
+          "significantly_above_baseline": false
+        },
+        "remove_one": {
+          "n": 11,
+          "blind_accuracy": 0.0,
+          "ci": [
+            0.0,
+            0.2588
+          ],
+          "chance_baseline": 0.0833,
+          "significantly_above_baseline": false
+        },
+        "series": {
+          "n": 5,
+          "blind_accuracy": 0.4,
+          "ci": [
+            0.1176,
+            0.7693
+          ],
+          "chance_baseline": 0.75,
+          "significantly_above_baseline": false
+        },
+        "value": {
+          "n": 8,
+          "blind_accuracy": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ],
+          "chance_baseline": 0.1667,
+          "significantly_above_baseline": false
+        }
+      },
+      "image_accuracy": 0.64,
+      "n_image": 50
+    }
+  },
+  "audit": {
+    "sample_size": 20,
+    "sheet": "audit\\human_audit_sheet.csv",
+    "key": "audit\\human_audit_key.csv",
+    "instructions": "Give the sheet (not the key) to the auditor. They open each image, answer the question by hand, and fill human_answer. Then run --score-audit."
+  },
+  "human_audit_score": {
+    "audited": 20,
+    "answered": 0,
+    "agree": 0,
+    "agreement_rate": null,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "mismatches": [],
+    "note": "Check each mismatch by hand: it is either a human slip or a genuinely bad task."
+  }
+}

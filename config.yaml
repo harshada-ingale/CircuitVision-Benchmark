@@ -104,13 +104,25 @@ models:
     enabled: false
   - name: gemini
     provider: gemini
-    model_id: REPLACE_WITH_GEMINI_MODEL_ID
-    enabled: false
+    model_id: gemini-4-hydrogen
+    enabled: true
+    max_tokens: 8192
   - name: open-vlm            # e.g. Qwen-VL served via an OpenAI-compatible endpoint
     provider: openai_compatible
-    model_id: REPLACE_WITH_SERVED_MODEL_NAME
-    enabled: false
+    model_id: qwen2.5vl:3b
+    enabled: true
   - name: mock                # offline test model, no API key needed
     provider: mock
     model_id: mock-v1
     enabled: false
+  - name: gemini-lite
+    provider: gemini
+    model_id: gemini-3.5-flash-lite
+    enabled: true
+    max_tokens: 4096
+
+  - name: gemini-flash-lite-latest
+    provider: gemini
+    model_id: gemini-flash-lite-latest
+    enabled: true
+    max_tokens: 4096
